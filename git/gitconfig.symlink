@@ -17,11 +17,11 @@
         branch = auto
         interactive = auto
         pager = true
-        ui = true
+	ui = true
 [core]
         excludesfile = ~/.gitignore
         editor = nvim
-        pager = diff-so-fancy | less --tabs=4 -RFX
+	pager = diff-so-fancy | less --tabs=4 -RF
 [apply]
         whitespace = nowarn
 [mergetool]
@@ -43,10 +43,13 @@
         local = yellow
         remote = green
 [color "diff"]
-        meta = yellow bold
-        frag = magenta bold
-        old = red bold
-        new = green bold
+	meta = 11
+	frag = magenta bold
+	old = red bold
+	new = green bold
+	func = 146 bold
+	commit = yellow bold
+	whitespace = red reverse
 [color "status"]
         added = yellow
         changed = green
@@ -74,7 +77,7 @@
         algorithm = patience
 [pager]
         log = diff-so-fancy | less --tabs=4 -RFX
-        show = diff-so-fancy | less --tabs=4 -RFX
+	show = diff-so-fancy | less --tabs=4 -RFX
         diff = diff-so-fancy | less --tabs=4 -RFX
 [remote "origin"]
 	prune = true
@@ -82,3 +85,10 @@
 	name = Guilherme Garnier
 [init]
 	defaultBranch = main
+[interactive]
+	diffFilter = diff-so-fancy --patch
+[color "diff-highlight"]
+	oldNormal = red bold
+	oldHighlight = red bold 52
+	newNormal = green bold
+	newHighlight = green bold 22
