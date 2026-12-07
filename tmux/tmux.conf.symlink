@@ -36,8 +36,8 @@ set -g status-left '#[fg=colour235,bg=colour252,bold] ❐ #S #[fg=colour238,bg=c
 set -g window-status-format "#[fg=white,bg=colour234]#I #W"
 set -g window-status-current-format "#[fg=colour234,bg=colour39]#[fg=colour25,bg=colour39,noreverse,bold] #I  #W #[fg=colour39,bg=colour234,nobold]"
 
-set -g status-right "#[fg=colour32,bg=colour159] #(kubectl config view --minify --output 'jsonpath={..namespace}' 2>/dev/null) "
-set -g status-interval 30
+#set -g status-right "#[fg=colour32,bg=colour159] #(kubectl config view --minify --output 'jsonpath={..namespace}' 2>/dev/null) "
+#set -g status-interval 30
 
 # active pane normal, other shaded out
 setw -g window-style fg=colour240,bg=colour235
@@ -81,11 +81,12 @@ bind -T copy-mode-vi Enter send-keys -X copy-pipe-and-cancel "xsel -i --clipboar
 bind -T copy-mode-vi y send-keys -X copy-pipe-and-cancel "xsel -i --clipboard"
 
 # Plugins
-#set -g @plugin 'tmux-plugins/tpm'
+set -g @plugin 'tmux-plugins/tpm'
+set -g @plugin 'craftzdog/tmux-claude-hatch'
 #set -g @plugin 'tmux-plugins/tmux-resurrect'
 
 # tmux-recurrect settings
 #set -g @resurrect-save-bash-history 'on'
 
 # Initialize TPM (keep this line at the very bottom of tmux.conf)
-#run '~/.tmux/plugins/tpm/tpm'
+run '~/.tmux/plugins/tpm/tpm'
