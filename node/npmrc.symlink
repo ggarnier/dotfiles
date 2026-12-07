@@ -1,2 +1,6 @@
 min-release-age=7 # days
 ignore-scripts=true
+
+# BEGIN jus-cli supply-chain
+min-release-age=7
+# END jus-cli supply-chain
