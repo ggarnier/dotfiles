@@ -56,9 +56,9 @@ export PROMPT_COMMAND="history -a; history -c; history -r; $PROMPT_COMMAND"
 export HISTCONTROL=ignoredups
 
 # prompt
-parse_kube_ctx() {
-    kubectl config current-context 2> /dev/null | awk '{print "("$0")"}'
-}
+#parse_kube_ctx() {
+#  kubectl config current-context 2> /dev/null | awk '{print "("$0")"}' || echo "(EXPIRED)"
+#}
 export CLICOLOR=true
 
 # bash-git-prompt: https://github.com/magicmonty/bash-git-prompt
@@ -66,13 +66,6 @@ if [ -f "$HOME/.bash-git-prompt/gitprompt.sh" ]; then
   GIT_PROMPT_ONLY_IN_REPO=1
   source $HOME/.bash-git-prompt/gitprompt.sh
 fi
-
-gitup() {
-  CURRENT_BRANCH=`git branch | grep \* | cut -d ' ' -f2`
-  if [ "$CURRENT_BRANCH" != "main" ]; then
-    git checkout main && git pull origin main && GITUP_CMD="git branch -D $CURRENT_BRANCH" && echo "$GITUP_CMD" && echo "$GITUP_CMD" | pbcopy
-  fi
-}
 
 export LS_OPTIONS="--color=auto"
 eval "$(dircolors -b)"
@@ -86,7 +79,8 @@ alias vi="nvim"
 alias vim="nvim"
 
 # kubernetes
-source <(kubectl completion bash)
+#source <(kubectl completion bash)
+kubectl auth can-i get ns &>/dev/null && source <(kubectl completion bash) || echo "gcloud auth expired"
 alias k='kubecolor'
 alias kd='kubecolor describe'
 complete -F __start_kubectl k
